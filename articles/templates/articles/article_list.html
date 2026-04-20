@@ -1,0 +1,49 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+
+<!-- 🔹 Page Heading -->
+<div class="mb-5">
+    <h2 class="fw-bold" style="color:#4e73df;">📚 Latest Articles</h2>
+    <p class="text-muted">Explore all available content</p>
+</div>
+
+<!-- 🔹 Articles Grid -->
+<div class="row g-4">
+
+    {% for article in articles %}
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 rounded-4 h-100">
+
+            <div class="card-body d-flex flex-column p-4">
+
+                <!-- Title -->
+                <h5 class="fw-semibold mb-2">{{ article.title }}</h5>
+
+                <!-- Author -->
+                <p class="text-muted small mb-3">By {{ article.author }}</p>
+
+                <!-- Content Preview -->
+                <p class="text-secondary small" style="line-height:1.6;">
+                    {{ article.content|truncatewords:18 }}
+                </p>
+
+                <!-- Button -->
+                <div class="mt-auto">
+                    <a href="{% url 'article_detail' article.id %}" 
+                       class="btn btn-primary w-100 rounded-pill py-2">
+                        Read Article →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

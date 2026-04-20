@@ -1,0 +1,43 @@
+{% extends 'articles/base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+
+        <div class="card shadow-sm border-0 rounded-4 p-4" style="background-color: #ffffff;">
+
+            <!-- Title -->
+            <h2 class="fw-bold mb-2 text-dark">{{ article.title }}</h2>
+
+            <!-- Author -->
+            <p class="text-muted mb-3">
+                ✍️ By <strong>{{ article.author }}</strong>
+            </p>
+
+            <hr style="opacity: 0.1;">
+
+            <!-- Content -->
+            <p style="line-height: 1.9; font-size: 16px; color: #555;">
+                {{ article.content }}
+            </p>
+
+            <!-- Buttons -->
+            <div class="mt-4 d-flex justify-content-between">
+
+                <a href="/" class="btn btn-outline-primary rounded-pill px-4">
+                    ← Back
+                </a>
+
+                <a href="/admin" class="btn btn-light border rounded-pill px-4">
+                    Edit in Admin
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
